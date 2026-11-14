@@ -1047,7 +1047,7 @@ function parseDeliveryWB(wb){
     else if(h==='delivery')map[ci]='delivery';
     else if(h==='mir')map[ci]='mir';
   });
-  function fmt(v){if(v==null)return '';if(v instanceof Date){var m=('0'+(v.getMonth()+1)).slice(-2),d=('0'+v.getDate()).slice(-2);return v.getFullYear()+'-'+m+'-'+d;}return (''+v).trim();}
+  function fmt(v){if(v==null)return '';if(v instanceof Date){var m=('0'+(v.getUTCMonth()+1)).slice(-2),d=('0'+v.getUTCDate()).slice(-2);return v.getUTCFullYear()+'-'+m+'-'+d;}return (''+v).trim();}
   var out=[],id=0;
   for(var r2=hr+1;r2<aoa.length;r2++){var row=aoa[r2]||[];var rec={};var any=false;
     Object.keys(map).forEach(function(ci){var v=fmt(row[ci]);rec[map[ci]]=v;if(v)any=true;});
